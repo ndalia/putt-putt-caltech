@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putt Putt Caltech</title>
+<style>
+  body { margin: 0; color: #20382a; background: #ecf3e7; font: 1rem/1.55 system-ui, sans-serif; }
+  main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+  canvas { display: block; margin: 1rem 0; width: 100%; height: auto; background: #dce8d4; touch-action: none; }
+  button { padding: .55rem 1rem; font: inherit; cursor: pointer; }
+  a { color: #215b3a; }
+</style>
+<main>
+  <h1>Putt Putt Caltech</h1>
+  <p>Two-player mini golf. Yellow goes first. Drag from your ball and release to shoot.</p>
+  <button id="start">Start game</button>
+  <p id="status" role="status"></p>
+  <canvas id="canvas" width="1000" height="500" tabindex="0" aria-label="Mini golf course" hidden></canvas>
+  <p><kbd>←</kbd> toggles music. <kbd>→</kbd> changes course colors.</p>
+  <a href="https://github.com/ndalia/putt-putt-caltech">Source and credits</a>
+</main>
+<script>
+const canvas = document.querySelector('#canvas');
+const status = document.querySelector('#status');
+function showError() { status.textContent = 'The game could not load. Reload to try again.'; }
+var Module = {
+  canvas,
+  onRuntimeInitialized() { canvas.hidden = false; canvas.focus(); status.textContent = ''; },
+  onAbort: showError
+};
+document.querySelector('#start').addEventListener('click', (event) => {
+  event.currentTarget.disabled = true;
+  status.textContent = 'Loading the course…';
+  const script = document.createElement('script');
+  script.src = './golf.js';
+  script.onerror = showError;
+  document.head.append(script);
+});
+canvas.addEventListener('keydown', event => {
+  if (['ArrowLeft', 'ArrowRight'].includes(event.key)) event.preventDefault();
+});
+canvas.addEventListener('contextmenu', event => event.preventDefault());
+</script>

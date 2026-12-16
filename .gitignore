@@ -1,0 +1,5 @@
+bin/
+out/
+*.dSYM/
+.DS_Store
+static/data/leaderboard.txt

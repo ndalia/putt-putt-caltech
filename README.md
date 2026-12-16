@@ -2,6 +2,10 @@
 
 A two-player miniature golf game built in C with SDL2 for **Caltech CS 3, Introduction to Software Design (Spring 2021)**. It uses the course team's 2D physics engine for drag-to-shoot controls, moving obstacles, coins, powerups, and three courses.
 
+**[Play the browser demo](https://ndalia.github.io/putt-putt-caltech/)**
+
+The browser version runs the original C game through WebAssembly. Click **Start game**, then drag and release to shoot. Scores last for the current browser session.
+
 ## Play locally
 
 Install a C compiler, Make and the SDL2 development libraries. On macOS with Homebrew:
@@ -22,6 +26,10 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./bin/golf --smoke-test
 ```
 
 The smoke test initializes the game and renders five frames. The game entry point is `demo/golf.c`. Physics, collision and scene code live in `library/`.
+
+## Build the browser edition
+
+With Emscripten 4.0.23 active, run `./scripts/build-web.sh` and serve the resulting `build-web/` directory over HTTP. GitHub Pages serves the built files from the `gh-pages` branch.
 
 ## Credits
 
